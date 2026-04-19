@@ -1,11 +1,17 @@
 import { MercadoPagoConfig, Payment } from 'mercadopago';
 
+const APP_BASE_URL = process.env.APP_BASE_URL || 'https://darktraining-santuario.vercel.app';
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
   try {
+    if (!process.env.MP_ACCESS_TOKEN) {
+      return res.status(500).json({ error: 'MP_ACCESS_TOKEN missing' });
+    }
+
     const client = new MercadoPagoConfig({ accessToken: process.env.MP_ACCESS_TOKEN });
     const payment = new Payment(client);
 
@@ -23,7 +29,7 @@ export default async function handler(req, res) {
           number: req.body.payer.identification.number,
         },
       },
-      notification_url: "https://darktraining-santuario.vercel.app/api/payment-webhook",
+      notification_url: `${APP_BASE_URL}/api/payment-webhook`,
     };
 
     const result = await payment.create({ body: paymentData });

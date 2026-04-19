@@ -6,8 +6,8 @@ const HomePage = () => {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       // Mercado Pago
-      if (window.MercadoPago) {
-        const mp = new window.MercadoPago('APP_USR-3c94edbb-1634-44f4-b8d5-826ed4c7fa11');
+      if (window.MercadoPago && process.env.NEXT_PUBLIC_MP_PUBLIC_KEY) {
+        const mp = new window.MercadoPago(process.env.NEXT_PUBLIC_MP_PUBLIC_KEY);
 
         const handleCheckout = async (title, price) => {
           try {
